@@ -99,8 +99,13 @@ try{
   const mouse=async(type,[x,y],buttons)=>cdp('Input.dispatchMouseEvent',{type,x,y,button:type==='mouseMoved'?'none':'left',buttons,clickCount:1});
   await mouse('mousePressed',await run('pos(51)'),1);
   assert.equal(await run('root.querySelectorAll(".handle[data-active]").length'),1);
-  await mouse('mouseMoved',await run('pos(63)'),1);
-  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+  // CDP can acknowledge a move before the compositor processes a newly scrolled
+  // SVG layer. Drive the same real pointer position until the draft is drawn.
+  for(let frame=0;frame<12;frame++){
+    await mouse('mouseMoved',await run('pos(63)'),1);
+    await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+    if((await run('visible()'))[1]===63)break;
+  }
   assert.deepEqual(await run('visible()'),[23,63,78,100]);
   assert.deepEqual(await run('bottoms()'),[23,51,78,100]);
   await mouse('mouseReleased',await run('pos(63)'),0);
@@ -117,8 +122,12 @@ try{
     const [x,y]=d===undefined?[]:await run('pos('+d+')');
     await cdp('Input.dispatchTouchEvent',{type,touchPoints:d===undefined?[]:[{x,y,id:0}]});
   };
-  await touch('touchStart',51);await touch('touchMove',66);
-  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+  await touch('touchStart',51);
+  for(let frame=0;frame<12;frame++){
+    await touch('touchMove',66);
+    await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+    if((await run('visible()'))[1]===66)break;
+  }
   assert.deepEqual(await run('visible()'),[23,66,78,100]);assert.deepEqual(await run('bottoms()'),[23,51,78,100]);
   await touch('touchCancel');
   assert.deepEqual(await run('visible()'),[23,51,78,100]);
