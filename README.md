@@ -2,6 +2,16 @@
 
 A compact field laboratory of browser-native instruments with original mineral and etched-plate illustrations. It includes Strata Section, Sample Catalogue, and Mass Ledger as independent modules.
 
+[Live gallery](https://brajesh31-dev.github.io/feldspar-lab-ui/) · [Release downloads](https://github.com/brajesh31-dev/feldspar-lab-ui/releases)
+
+## Contents
+
+- [Run a local demo](#run-a-local-demo)
+- [Integrate Strata Section](#integrate-strata-section)
+- [Use Sample Catalogue](#use-sample-catalogue)
+- [Use Mass Ledger](#use-mass-ledger)
+- [Install and verify](#install-and-verify)
+
 ## Run a local demo
 
 ```sh
@@ -33,7 +43,9 @@ User filtering emits composed, bubbling `feldspar-filter` with `{query,material,
 
 Import `./mass-ledger/mass-ledger.js` and mount `<feldspar-mass-ledger></feldspar-mass-ledger>`. Set `readings = {tare,wetGross,dryGross}` in grams. The same tare is subtracted from both gross measurements; `result` reports `{status,netWet,netDry,loss,recovery}` for valid inputs, with recovery as a percent rounded to one decimal. The component does not calculate when wet net is zero, dry gross is below tare, or dry gross exceeds wet gross. Such inputs give a status and text explanation, not a misleading percentage. User edits emit bubbling, composed `feldspar-mass` with `{readings,result}`; property writes are silent. [Standalone demo](./mass-ledger/).
 
-## Verify
+## Install and verify
+
+Configure `@brajesh31-dev` for `https://npm.pkg.github.com` and authenticate before installing `@brajesh31-dev/feldspar-lab-ui@1.0.0`. Individual packages use the same prefix with `-strata-section`, `-sample-catalogue`, or `-mass-ledger`. A versioned browser archive does not require a bundler.
 
 ```sh
 npm test
@@ -41,6 +53,6 @@ npm run test:packages
 CHROME_PATH=/path/to/chromium npm run test:browser
 ```
 
-Samples are illustrative, not actual core or site data. The distribution tests install local tarballs offline; no public package or Pages deployment has been released.
+Samples are illustrative, not actual core or site data. The distribution tests install local tarballs offline; hosted verification is a separate step. See the [release procedure](RELEASE.md).
 
 [Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Artwork notice](./NOTICE.md) · [MIT license](./LICENSE)
