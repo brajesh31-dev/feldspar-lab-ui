@@ -160,6 +160,20 @@ try{
   assert.equal(await run('ledger.result.status'),'dry-over-wet');
   assert.match(await run("lRoot.querySelector('output').textContent"),/cannot exceed/);
   assert.equal(await run('lRoot.getAnimations().length'),0);
+  await open('/examples/field-log/');
+  assert.equal(await run("document.querySelector('#log').textContent"),'No committed changes yet.');
+  await run(setup);
+  await run('scrollRail()');
+  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+  await touch('touchStart',51);await touch('touchMove',59);
+  assert.equal(await run("document.querySelector('#log').textContent"),'No committed changes yet.');
+  await touch('touchEnd');
+  assert.equal(await run("document.querySelector('#log').textContent"),'Section bottoms: 23, 59, 78, 100 m.');
+  await run("document.querySelector('feldspar-sample-catalogue').shadowRoot.querySelector('[data-id=K-03]').focus()");
+  await key(' ','Space',32);
+  assert.equal(await run("document.querySelector('#log').textContent"),'Selected specimen: K-03.');
+  await run("document.querySelector('#clear').click()");
+  assert.equal(await run("document.querySelector('#log').textContent"),'No committed changes yet.');
   assert.deepEqual(exceptions,[]);
   if(process.env.SCREENSHOT){
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
