@@ -1,1 +1,12 @@
-See llms.txt for the project documentation index.
+# Feldspar Lab UI
+
+> Three independent browser-native geology instruments for fictional strata boundaries, catalogue identity and tare-corrected mass.
+
+- [Documentation index](docs/README.md)
+- [Quickstart](QUICKSTART.md)
+- [Integration](docs/INTEGRATION.md)
+- [API](docs/API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Measurement conventions](docs/MEASUREMENT.md)
+- [Accessibility](docs/ACCESSIBILITY.md)
+- [Verification](docs/VERIFICATION.md)
