@@ -1,0 +1,6 @@
+# Feldspar Lab
+
+- [Browser and package integration](README.md)
+- [Rendering and validation](docs/ARCHITECTURE.md)
+- [Accessibility](docs/ACCESSIBILITY.md)
+- [Artwork notice](NOTICE.md)
