@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/feldspar-lab-ui-sample-catalogue",
+  "version": "1.0.0",
+  "description": "Filterable rock specimen catalogue with persistent selection",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/feldspar-lab-ui.git",
+    "directory": "sample-catalogue"
+  },
+  "exports": {
+    ".": "./sample-catalogue.js"
+  },
+  "files": [
+    "sample-catalogue.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
