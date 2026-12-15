@@ -1,0 +1,27 @@
+name: Accessibility report
+description: Report a keyboard, touch, focus or motion barrier
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data. Do not post coordinates, private samples, or tokens.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Name the instrument and browser/input method."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: "List exact actions and motion or zoom settings."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Desired result
+      description: "What was unavailable, and how did it behave?"
+    validations:
+      required: true
