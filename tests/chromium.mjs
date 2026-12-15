@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
 
-const root=resolve('.');
+const root=resolve(process.env.SITE_ROOT||'.');
 const browser=process.env.CHROME_PATH||process.env.CHROMIUM_BIN||'chromium';
 const profile=await mkdtemp(join(tmpdir(),'feldspar-browser-'));
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -52,15 +52,19 @@ try{
     if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);
     return r.result.value;
   };
+  let epoch=0;
   const open=async path=>{
-    await cdp('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+path});
+    const seq='?probe='+ ++epoch;
+    await cdp('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+path+seq});
     for(let i=0;i<100;i++){
       await delay(40);
-      if(await run('location.pathname==='+JSON.stringify(path)+'&&document.readyState==="complete"'))return;
+      if(await run('location.pathname==='+JSON.stringify(path)+'&&location.search==='+JSON.stringify(seq)+'&&document.readyState==="complete"'))return;
     }
     throw Error('Page never loaded: '+path);
   };
-  await cdp('Runtime.enable');await open('/');
+  await cdp('Runtime.enable');
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1050,height:890,deviceScaleFactor:1,mobile:false});
+  await open('/');
   assert.equal(await run("!!document.querySelector('feldspar-strata-section')?.shadowRoot"),true);
   await open('/strata-section/');
   await cdp('Page.bringToFront');await cdp('Emulation.setFocusEmulationEnabled',{enabled:true});
@@ -91,6 +95,7 @@ try{
   assert.deepEqual(await run('bottoms()'),[12,24,51,78,100]);
   assert.equal(await run('(window.bad=section.layers,bad[0].bottom=3,section.layers=bad,section.layers[0].bottom)'),12);
   await open('/strata-section/');await run(setup);await run('scrollRail()');
+  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
   const mouse=async(type,[x,y],buttons)=>cdp('Input.dispatchMouseEvent',{type,x,y,button:type==='mouseMoved'?'none':'left',buttons,clickCount:1});
   await mouse('mousePressed',await run('pos(51)'),1);
   assert.equal(await run('root.querySelectorAll(".handle[data-active]").length'),1);
@@ -107,6 +112,7 @@ try{
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
   await open('/strata-section/');await run(setup);await run('scrollRail()');
+  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
   const touch=async(type,d)=>{
     const [x,y]=d===undefined?[]:await run('pos('+d+')');
     await cdp('Input.dispatchTouchEvent',{type,touchPoints:d===undefined?[]:[{x,y,id:0}]});
@@ -122,6 +128,25 @@ try{
   assert.deepEqual(await run('events'),[['feldspar-preview',[23,59,78,100],100,true,true],['feldspar-section',[23,59,78,100],100,true,true]]);
   assert.equal(await run('root.getAnimations().length'),0);
   assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+  await open('/sample-catalogue/');
+  await run("window.cat=document.querySelector('feldspar-sample-catalogue');window.cRoot=cat.shadowRoot;cRoot.querySelector('[data-id=K-03]').focus()");
+  await key(' ','Space',32);assert.equal(await run('cat.selectedId'),'K-03');
+  await run("cRoot.querySelector('input').focus()");
+  await cdp('Input.insertText',{text:'cloud'});
+  assert.deepEqual(await run('cat.results.map(r=>r.id)'),['C-11']);
+  assert.equal(await run('cat.selectedId'),'K-03');
+  assert.match(await run("cRoot.querySelector('.note').textContent"),/Outside the current filter/);
+  assert.equal(await run("document.documentElement.scrollWidth<=innerWidth"),true);
+
+  await open('/mass-ledger/');
+  let reading = await run("window.ledger=document.querySelector('feldspar-mass-ledger');window.lRoot=ledger.shadowRoot;ledger.result");
+  assert.deepEqual(reading,{status:'valid',netWet:50.65,netDry:41.83,loss:8.82,recovery:82.6});
+  await run("window.dry=lRoot.querySelector('[name=dryGross]');dry.focus();dry.select()");
+  await cdp('Input.insertText',{text:'90'});
+  await key('Tab','Tab',9);
+  assert.equal(await run('ledger.result.status'),'dry-over-wet');
+  assert.match(await run("lRoot.querySelector('output').textContent"),/cannot exceed/);
+  assert.equal(await run('lRoot.getAnimations().length'),0);
   assert.deepEqual(exceptions,[]);
   if(process.env.SCREENSHOT){
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
