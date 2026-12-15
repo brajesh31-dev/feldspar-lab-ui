@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/feldspar-lab-ui-strata-section",
+  "version": "1.0.0",
+  "description": "Categorical multi-boundary stratigraphy editor",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/feldspar-lab-ui.git",
+    "directory": "strata-section"
+  },
+  "exports": {
+    ".": "./strata-section.js"
+  },
+  "files": [
+    "strata-section.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
