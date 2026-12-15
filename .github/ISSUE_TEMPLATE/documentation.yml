@@ -1,0 +1,27 @@
+name: Documentation report
+description: Report an unclear command, model, or link
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data. Do not post coordinates, private samples, or tokens.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Link the exact file and heading."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: "What did you try?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Desired result
+      description: "What does the guide need to explain?"
+    validations:
+      required: true
