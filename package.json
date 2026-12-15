@@ -1,0 +1,13 @@
+{
+ "name":"@brajesh31-dev/feldspar-lab-ui",
+ "version":"1.0.0",
+ "description":"Browser-native geological specimen controls with original etched strata art",
+ "type":"module",
+ "license":"MIT",
+ "author":"Brajesh Kumar",
+ "repository":{"type":"git","url":"https://github.com/brajesh31-dev/feldspar-lab-ui.git"},
+ "exports":{".":"./strata-section/strata-section.js","./strata-section":"./strata-section/strata-section.js"},
+ "files":["strata-section/strata-section.js","README.md","LICENSE"],
+ "engines":{"node":">=22"},
+ "scripts":{"test":"node --test tests/*.test.mjs","test:packages":"node tests/packages.mjs","test:browser":"node tests/chromium.mjs"}
+}
