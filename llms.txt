@@ -1,6 +1,12 @@
-# Feldspar Lab
+# Feldspar Lab UI
 
-- [Browser and package integration](README.md)
-- [Rendering and validation](docs/ARCHITECTURE.md)
+> Three independent browser-native geology instruments for fictional strata boundaries, catalogue identity and tare-corrected mass.
+
+- [Documentation index](docs/README.md)
+- [Quickstart](QUICKSTART.md)
+- [Integration](docs/INTEGRATION.md)
+- [API](docs/API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Measurement conventions](docs/MEASUREMENT.md)
 - [Accessibility](docs/ACCESSIBILITY.md)
-- [Artwork notice](NOTICE.md)
+- [Verification](docs/VERIFICATION.md)
