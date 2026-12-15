@@ -1,16 +1,32 @@
 # Feldspar Lab UI
 
-A compact field laboratory of browser-native instruments with original mineral and etched-plate illustrations. It includes Strata Section, Sample Catalogue, and Mass Ledger as independent modules.
+![An original etched cross-section, three specimen cards, and a tare ledger arranged on a graphite field plate](docs/visuals/field-plate.svg)
+
+**Three browser-native instruments for working through fictional geology data.** Edit a constrained stratigraphic section, filter a specimen catalogue without losing its selected identity, and calculate tare-corrected recovery. The etched plates are original SVG; native labels, values and events remain useful without the drawings.
+
+[![Live field lab](https://img.shields.io/badge/GitHub%20Pages-field%20lab-37515e)](https://brajesh31-dev.github.io/feldspar-lab-ui/) [![GitHub release](https://img.shields.io/github/v/release/brajesh31-dev/feldspar-lab-ui)](https://github.com/brajesh31-dev/feldspar-lab-ui/releases) [![MIT](https://img.shields.io/badge/license-MIT-ba9d62)](LICENSE)
 
 [Live gallery](https://brajesh31-dev.github.io/feldspar-lab-ui/) · [Release downloads](https://github.com/brajesh31-dev/feldspar-lab-ui/releases)
 
 ## Contents
 
-- [Run a local demo](#run-a-local-demo)
+- [🪨 Instrument rack](#instrument-rack)
+- [⚡ Run a local demo](#run-a-local-demo)
 - [Integrate Strata Section](#integrate-strata-section)
 - [Use Sample Catalogue](#use-sample-catalogue)
 - [Use Mass Ledger](#use-mass-ledger)
-- [Install and verify](#install-and-verify)
+- [📦 Install and verify](#install-and-verify)
+- [Community and licensing](#community-and-licensing)
+
+## Instrument rack
+
+| Instrument | Useful workflow | Entry |
+| --- | --- | --- |
+| Strata Section | Change adjacent layer depths, split/merge, and compare draft versus committed section | [Standalone editor](strata-section/index.html) |
+| Sample Catalogue | Filter by text and material while retaining the original selected specimen ID | [Standalone catalogue](sample-catalogue/index.html) |
+| Mass Ledger | Subtract a common tare and reject invalid weight ordering before displaying recovery | [Standalone ledger](mass-ledger/index.html) |
+
+Try the [quickstart](QUICKSTART.md) and the [interactive field log](examples/field-log/index.html), which displays the latest committed section, selected specimen, or mass result. A pointer draft is intentionally not an accepted field record.
 
 ## Run a local demo
 
@@ -53,6 +69,10 @@ npm run test:packages
 CHROME_PATH=/path/to/chromium npm run test:browser
 ```
 
-Samples are illustrative, not actual core or site data. The distribution tests install local tarballs offline; hosted verification is a separate step. See the [release procedure](RELEASE.md).
+The [verification guide](docs/VERIFICATION.md) separates exact browser checks, security alerts and distribution evidence. Samples are illustrative, not actual core or site data. The distribution tests install local tarballs offline; hosted verification is a separate step. See the [release procedure](RELEASE.md).
 
 [Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Artwork notice](./NOTICE.md) · [MIT license](./LICENSE)
+
+## Community and licensing
+
+Read the [documentation index](docs/README.md), [measurement conventions](docs/MEASUREMENT.md), [Support](SUPPORT.md), [Contributing](CONTRIBUTING.md), and the [Code of Conduct](CODE_OF_CONDUCT.md). Use [Security](SECURITY.md) for vulnerabilities. The original visuals are illustrative; see [Privacy](PRIVACY.md), [Limitations](DISCLAIMER.md), [Authors](AUTHORS.md) and [NOTICE](NOTICE.md) for the scope and terms.
