@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feldspar Lab · Fictional field log</title>
+<style>
+:root{color-scheme:dark;background:#26363d;color:#f8e8c8;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:70rem;margin:0 auto;padding:1.1rem}
+a{color:#b8e0df}
+.bench{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));align-items:start}
+.ledger{padding:1rem;background:#31444b;border:1px solid #a78a61;border-radius:.4rem}
+button{font:inherit;min-height:2.75rem}
+button:focus-visible{outline:3px solid #ffdba7}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html">Feldspar Lab gallery</a> · <a href="../../docs/API.md">Component API</a></p>
+<h1>Fictional field log</h1>
+<p>Try a section edit, a specimen choice, or a mass edit. The local log ignores pointer drafts and filters. It shows one accepted event without sending or storing any data.</p>
+<section class="bench" aria-label="Three fictional field instruments">
+<feldspar-strata-section></feldspar-strata-section>
+<feldspar-sample-catalogue></feldspar-sample-catalogue>
+<feldspar-mass-ledger></feldspar-mass-ledger>
+</section>
+<section class="ledger" aria-label="Host log">
+<h2>Latest accepted change</h2>
+<p id="log" role="status">No committed changes yet.</p>
+<button type="button" id="clear">Clear field log</button>
+</section>
+</main>
+<script type="module">
+import '../../strata-section/strata-section.js';
+import '../../sample-catalogue/sample-catalogue.js';
+import '../../mass-ledger/mass-ledger.js';
+
+const bench=document.querySelector('.bench');
+const log=document.querySelector('#log');
+bench.addEventListener('feldspar-section',({detail})=>{
+  log.textContent='Section bottoms: '+detail.layers.map(layer=>layer.bottom).join(', ')+' m.';
+});
+bench.addEventListener('feldspar-sample',({detail})=>{
+  log.textContent='Selected specimen: '+detail.id+'.';
+});
+bench.addEventListener('feldspar-mass',({detail})=>{
+  log.textContent=detail.result.status==='valid'
+    ? 'Recovery: '+detail.result.recovery.toFixed(1)+'%.'
+    : 'No recovery calculated: '+detail.result.status+'.';
+});
+document.querySelector('#clear').addEventListener('click',()=>{
+  log.textContent='No committed changes yet.';
+});
+</script>
+</body>
+</html>
