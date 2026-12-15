@@ -76,6 +76,9 @@ try{
       section.addEventListener(type,e=>events.push([type,e.detail.layers.map(l=>l.bottom),e.detail.depth,e.bubbles,e.composed]));
     window.pos=d=>{const q=new DOMPoint(618,49+d*2.08).matrixTransform(plate.getScreenCTM());return [q.x,q.y];};
     window.scrollRail=()=>rail.scrollIntoView({block:'center'});
+    window.traffic=[];
+    for(const t of ['pointerdown','gotpointercapture','lostpointercapture','pointermove','pointerup','pointercancel'])
+      document.addEventListener(t,e=>traffic.push([t,e.pointerId,e.buttons,e.clientX,e.clientY,rail.hasPointerCapture(e.pointerId)]),true);
   `;
   await run(setup);assert.deepEqual(await run('bottoms()'),[23,51,78,100]);
   const key=async(key,code,id)=>{
@@ -96,7 +99,8 @@ try{
   assert.equal(await run('(window.bad=section.layers,bad[0].bottom=3,section.layers=bad,section.layers[0].bottom)'),12);
   await open('/strata-section/');await run(setup);await run('scrollRail()');
   await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
-  const mouse=async(type,[x,y],buttons)=>cdp('Input.dispatchMouseEvent',{type,x,y,button:type==='mouseMoved'?'none':'left',buttons,clickCount:1});
+  const mouse=async(type,[x,y],buttons)=>cdp('Input.dispatchMouseEvent',{type,x,y,button:buttons||type==='mouseReleased'?'left':'none',buttons,clickCount:1});
+  await mouse('mouseMoved',await run('pos(51)'),0);
   await mouse('mousePressed',await run('pos(51)'),1);
   assert.equal(await run('root.querySelectorAll(".handle[data-active]").length'),1);
   // CDP can acknowledge a move before the compositor processes a newly scrolled
@@ -106,7 +110,7 @@ try{
     await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     if((await run('visible()'))[1]===63)break;
   }
-  assert.deepEqual(await run('visible()'),[23,63,78,100]);
+  assert.deepEqual(await run('visible()'),[23,63,78,100],JSON.stringify(await run('traffic')));
   assert.deepEqual(await run('bottoms()'),[23,51,78,100]);
   await mouse('mouseReleased',await run('pos(63)'),0);
   assert.deepEqual(await run('bottoms()'),[23,63,78,100]);
