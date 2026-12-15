@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 330" role="img" aria-labelledby="t d">
+<title id="t">Feldspar Lab instrument plate</title><desc id="d">Three diagram panels: a layered vertical section, specimens on labelled cards, and etched outlines for tare-corrected mass.</desc>
+<defs><pattern id="h" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 12 0m0 12 12-12M-12 12 0 0" stroke="#283639" stroke-opacity=".3" stroke-width="1.5"/></pattern></defs>
+<rect width="1100" height="330" rx="18" fill="#253438"/><rect x="16" y="16" width="1068" height="298" rx="10" fill="#d7c7a6"/>
+<g fill="#253438" font-family="monospace" font-size="13" letter-spacing="2"><text x="49" y="47">FELDSPAR LAB / PRACTICE SECTION</text><text text-anchor="end" x="1048" y="47">INSTRUMENT PLATE 01</text>
+<text x="55" y="285">01 / MEASURED STRATA</text><text x="388" y="285">02 / SPECIMEN IDENTITY</text><text x="728" y="285">03 / TARE-CORRECTED RECOVERY</text></g>
+<g stroke="#5a665b" stroke-width="2" fill="#2d4148"><rect x="52" y="68" width="303" height="191" rx="7"/><rect x="385" y="68" width="304" height="191" rx="7"/><rect x="725" y="68" width="324" height="191" rx="7"/></g>
+<path d="M92 96h191v33H92z" fill="#c99b67"/><path d="M92 129h191v32H92z" fill="#7f888f"/><path d="M92 161h191v43H92z" fill="#a77866"/><path d="M92 204h191v32H92z" fill="#a2ada1"/>
+<path d="M92 96h191v140H92z" fill="url(#h)"/><path d="M304 96v140m-8-108h17m-17 33h17m-17 43h17" stroke="#efd6a5" stroke-width="2"/>
+<g fill="#e4d2ae"><rect x="405" y="101" width="80" height="122" rx="5"/><rect x="497" y="101" width="80" height="122" rx="5"/><rect x="589" y="101" width="80" height="122" rx="5"/></g>
+<path d="m422 172 12-39 26-11 10 44-22 15z" fill="#779da2"/><path d="m510 173 19-31 25-17 12 42-29 12z" fill="#bc8d72"/><path d="m601 170 10-41 36 4 10 29-31 16z" fill="#77737f"/>
+<path d="M421 196h46m46 0h46m46 0h46" stroke="#765d49" stroke-width="3"/>
+<g stroke="#e6d3a7" stroke-width="2"><path d="M770 111v112h207m-181-91h154m-154 37h154m-154 38h154" fill="none"/><path d="M797 137h132v16H797z" fill="#859b9d"/><path d="M797 175h105v16H797z" fill="#ba9e76"/></g>
+</svg>
