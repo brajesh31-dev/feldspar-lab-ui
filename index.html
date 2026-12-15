@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#eae4dc">
+<meta name="description" content="Browser-native field laboratory tools with original mineral, strata and register plate illustrations.">
+<title>Feldspar Lab UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./strata-section/strata-section.js"></script>
+</head><body>
+<header class="mast">
+ <span class="kicker">FELDSPAR LAB · FIELD SECTION STUDIES</span>
+ <h1>Feldspar<br>Lab</h1>
+ <p class="intro">A compact field laboratory: identify layers, edit section boundaries, and inspect the core through louvered plates drawn in mineral colors.</p>
+ <svg class="signet" viewBox="0 0 110 110" aria-hidden="true"><path d="M34 8H76L102 34V75L76 102H34L8 76V34Z" fill="#6f6379" stroke="#4b4756" stroke-width="2"/><path d="M34 16H76L94 35V74L75 94H35L16 75V35Z" fill="none" stroke="#d6bea8"/><path d="M31 29L72 29L85 47L75 74L46 83L27 61Z" fill="#a591a4" stroke="#e3cbb6" stroke-width="1.2"/><path d="M31 34L56 49L81 49M56 49L45 79M32 60L73 67" fill="none" stroke="#efe0ca" stroke-width="1.23"/></svg>
+</header>
+<main>
+<section aria-labelledby="section-title">
+ <div class="entry-head"><div><div class="kicker">01 · STRATA SECTION</div><h2 id="section-title">Edit a section column</h2></div><a href="./strata-section/">Standalone demo</a></div>
+ <feldspar-strata-section></feldspar-strata-section>
+</section>
+<section class="notes" aria-labelledby="notebook"><h2 id="notebook">Field notebook</h2><p>Additional instruments are concept studies and not yet included.</p>
+ <dl><dt>Sample Catalogue</dt><dd>Filter a field list by rock material and sample label, preserving selection as the visible subset changes.</dd><dt>Mass Balance</dt><dd>Compare expected and recovered dry sample mass and identify the difference as a numeric record.</dd></dl>
+</section>
+</main>
+<footer>Original artwork and component code · Illustrative data only · <a href="./LICENSE">MIT</a></footer>
+</body></html>
