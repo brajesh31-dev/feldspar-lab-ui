@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/feldspar-lab-ui-mass-ledger",
+  "version": "1.0.0",
+  "description": "Tare-corrected wet and dry mass recovery calculator",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/feldspar-lab-ui.git",
+    "directory": "mass-ledger"
+  },
+  "exports": {
+    ".": "./mass-ledger.js"
+  },
+  "files": [
+    "mass-ledger.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
