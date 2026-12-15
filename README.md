@@ -1,6 +1,6 @@
 # Feldspar Lab UI
 
-A compact field laboratory of browser-native instruments with original mineral and etched-plate illustrations. Strata Section is implemented; future concepts are marked in the gallery.
+A compact field laboratory of browser-native instruments with original mineral and etched-plate illustrations. It includes Strata Section, Sample Catalogue, and Mass Ledger as independent modules.
 
 ## Run a local demo
 
@@ -23,6 +23,16 @@ Change each layer's material or boundary with native inputs. Split adds an equal
 
 Capture a rail latch to preview the nearest boundary, release to commit, or cancel to restore the original. Composed, bubbling events contain `{layers,depth}`: `feldspar-preview` is a draft, `feldspar-cancel` restores the previous state, and `feldspar-section` is a committed user edit. The diagram is decorative; the same changes can be made without dragging. Reduced motion suppresses latch and commit effects while preserving exact depths.
 
+## Use Sample Catalogue
+
+Import `./sample-catalogue/sample-catalogue.js` and mount `<feldspar-sample-catalogue></feldspar-sample-catalogue>`. Assign up to 24 records using `samples = [{id,label,material,note}]`. Material IDs are `quartz`, `feldspar`, `mica`, and `calcite`. IDs are unique, notes optional, and getters return copies. The text query searches ID, label and note; the material selector narrows results independently. Read `results` for the filtered records. Use `selectedId` and `selected` for persistent identity, even when a filter temporarily hides the selected record.
+
+User filtering emits composed, bubbling `feldspar-filter` with `{query,material,visible}` (visible IDs). Picking a result emits `feldspar-sample` with the selected record as detail. Property writes are silent. [Standalone demo](./sample-catalogue/).
+
+## Use Mass Ledger
+
+Import `./mass-ledger/mass-ledger.js` and mount `<feldspar-mass-ledger></feldspar-mass-ledger>`. Set `readings = {tare,wetGross,dryGross}` in grams. The same tare is subtracted from both gross measurements; `result` reports `{status,netWet,netDry,loss,recovery}` for valid inputs, with recovery as a percent rounded to one decimal. The component does not calculate when wet net is zero, dry gross is below tare, or dry gross exceeds wet gross. Such inputs give a status and text explanation, not a misleading percentage. User edits emit bubbling, composed `feldspar-mass` with `{readings,result}`; property writes are silent. [Standalone demo](./mass-ledger/).
+
 ## Verify
 
 ```sh
@@ -33,4 +43,4 @@ CHROME_PATH=/path/to/chromium npm run test:browser
 
 Samples are illustrative, not actual core or site data. The distribution tests install local tarballs offline; no public package or Pages deployment has been released.
 
-[Architecture](./docs/ARCHITECTURE.md) · [Artwork notice](./NOTICE.md) · [MIT license](./LICENSE)
+[Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Artwork notice](./NOTICE.md) · [MIT license](./LICENSE)
