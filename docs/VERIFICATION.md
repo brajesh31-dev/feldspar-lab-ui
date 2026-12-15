@@ -6,7 +6,7 @@ Run the exact candidate with Node and a compatible Chromium. The library require
 npm test
 npm run test:packages
 GITHUB_SHA="$(git rev-parse HEAD)" npm run build
-CHROME_PATH=/path/to/chromium FELDSPAR_SITE=dist npm run test:browser
+CHROME_PATH=/path/to/chromium SITE_ROOT=dist npm run test:browser
 ```
 
 | Area | Evidence |
