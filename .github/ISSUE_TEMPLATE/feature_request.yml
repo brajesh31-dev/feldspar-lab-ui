@@ -1,0 +1,27 @@
+name: Feature request
+description: Explain a useful instrument behavior not currently supported
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data. Do not post coordinates, private samples, or tokens.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "What user task is missing?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: "Which control comes closest?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Desired result
+      description: "How should a supported keyboard or touch user complete the task?"
+    validations:
+      required: true
